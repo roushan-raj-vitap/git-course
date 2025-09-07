@@ -1,0 +1,40 @@
+git diff -> It shows the changes in tracked files that are not yet staged (i.e., modified files already under version control).
+
+It compares the working directory vs. the index (staged area).
+
+git rm --cached creds.txt 
+
+✅ What it means:
+
+git rm → Removes a file from Git tracking.
+
+The --cached option → Removes the file from the staging area (index) and Git tracking, but keeps the file in your working directory (on your local file system).
+
+✅ Effect of the command:
+
+creds.txt is no longer tracked by Git (i.e., won’t be part of commits).
+
+The actual file creds.txt remains in your folder.
+
+Next time you do git status, you’ll see:
+
+Untracked files:
+  creds.txt
+
+✅ Why use --cached?
+
+Useful for sensitive files like creds.txt (e.g., credentials), which you don’t want to commit to the repo.
+
+You can then add it to .gitignore to prevent Git from tracking it again.
+
+✅ Summary:
+
+git rm --cached creds.txt → Stops tracking the file but keeps it locally.
+
+Ideal for files you want to stay on your disk but not in version control.
+
+============================================================================
+Note: every time you want to commit add file into staging area
+If you want to skip staging and do commit use -a like below
+git commit -a -m "commiting without staging"
+============================================
