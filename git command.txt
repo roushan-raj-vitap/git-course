@@ -1,0 +1,88 @@
+git diff -> It shows the changes in tracked files that are not yet staged (i.e., modified files already under version control).
+
+It compares the working directory vs. the index (staged area).
+
+git rm --cached creds.txt 
+
+✅ What it means:
+
+git rm → Removes a file from Git tracking.
+
+The --cached option → Removes the file from the staging area (index) and Git tracking, but keeps the file in your working directory (on your local file system).
+
+✅ Effect of the command:
+
+creds.txt is no longer tracked by Git (i.e., won’t be part of commits).
+
+The actual file creds.txt remains in your folder.
+
+Next time you do git status, you’ll see:
+
+Untracked files:
+  creds.txt
+
+✅ Why use --cached?
+
+Useful for sensitive files like creds.txt (e.g., credentials), which you don’t want to commit to the repo.
+
+You can then add it to .gitignore to prevent Git from tracking it again.
+
+✅ Summary:
+
+git rm --cached creds.txt → Stops tracking the file but keeps it locally.
+
+Ideal for files you want to stay on your disk but not in version control.
+
+============================================================================
+Note: every time you want to commit add file into staging area
+If you want to skip staging and do commit use -a like below
+git commit -a -m "commiting without staging"
+=============================================================================
+✅ How to Not Add a File to Tracking / Version Control in Git
+1️⃣ Use .gitignore File
+
+Add file names or patterns to .gitignore.
+
+Example:
+
+creds.txt
+git command.txt
+*.log
+config/*.env
+
+
+Once added, these files will be ignored by Git and won’t appear in git status as untracked.
+
+2️⃣ Never Stage the File
+
+Don’t run git add <file> for the file you want to avoid tracking.
+
+3️⃣ If Already Tracked → Remove from Index
+
+If the file was tracked before, use:
+
+git rm --cached <file>
+
+
+This removes it from version control but keeps it in your local directory.
+
+Example:
+
+git rm --cached creds.txt
+
+4️⃣ Example Workflow
+
+Add file to .gitignore:
+
+echo "creds.txt" >> .gitignore
+
+
+Remove it from index (if already tracked):
+
+git rm --cached creds.txt
+
+
+Commit the .gitignore change:
+
+git add .gitignore
+git commit -m "Add creds.txt to .gitignore to prevent tracking"   
